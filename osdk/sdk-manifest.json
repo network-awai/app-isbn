@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-isbn-v1",
+  "ontologyApiName": "networkAwaiAppIsbn",
+  "ontologySha256": "1718dd211fd897d6985651d4b5192d9eb5c5c5ab7b684fbf76a37d2787cb0186",
+  "ontologyMetadataSha256": "5051a12c19085033b09d48b884e1bef5fa9f1bc472f5402c19256472733aa70a",
+  "sdkTreeSha256": "e7879e87a4db2174396af8bce5af39b087b48a7c516d3f6c365e00607ad33275",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "c40b507c391c8e2d84cdcce47aa546c722ab287951d112614dade67bac5571a0"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "1eed1b02db8435e11b711e01120fdfd5826b68fbc5d403275b3afc29a09fc7fb"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "025d9d017b8d7884ba200a75598ba602c7e274d1a5351fcaf65b771d41d4c623"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateXrpcEndpoint.ts",
+      "sha256": "a7f2b36cfcf3430746f2a79e9b7c8a2912e386add52ec72cd011001aabc00ee2"
+    },
+    {
+      "path": "sdk/ontology/actions/finalizeJudgment.ts",
+      "sha256": "ef97564b1536b2907bb951bdd9ae829d7e5189d94df855d1f0f2b3cda1dc55eb"
+    },
+    {
+      "path": "sdk/ontology/actions/publishJudgment.ts",
+      "sha256": "f31c152e63685f8e429e7e0c4a05ce3e8e730fb63ca25deb693ce1b7381a9306"
+    },
+    {
+      "path": "sdk/ontology/actions/registerKotobaRule.ts",
+      "sha256": "7097354076090b94036167271ab765c876c34713822d3d4d5d43377eb38cba5d"
+    },
+    {
+      "path": "sdk/ontology/actions/validateIsbnCode.ts",
+      "sha256": "761cad73e6a03e763e29198c69e3aec1684ef09c0f34c6e59b4a4f2a74c8c593"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e7c9444a2d49977a2a5ac592464b1bed0b23d6edc06bdec880d6f98663f209d3"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "85787a1dc8ce4231130cfc8f61a25461c1b1b4bbcaadb371d2ce211b439cd6b5"
+    },
+    {
+      "path": "sdk/ontology/objects/AiueosJudgment.ts",
+      "sha256": "540f69a60c61eb0f519461b6d1718bad8e54c3eb89bc47825e404600e7b843f3"
+    },
+    {
+      "path": "sdk/ontology/objects/IsbnRecord.ts",
+      "sha256": "c957b80286a7062a9a7c94c673d20d47b1fb788197f9c87188022ff04c818579"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaRegistry.ts",
+      "sha256": "ec47ba5b216da51bf62d914d1c72bfc04f908bd3a059c4b8872d99e9dc5f8980"
+    },
+    {
+      "path": "sdk/ontology/objects/PublicationRecord.ts",
+      "sha256": "9f170c43a0e9052b3fa30cb6801060bf20510b1594c6286a599967c23b896620"
+    },
+    {
+      "path": "sdk/ontology/objects/WasmArtifact.ts",
+      "sha256": "8315dcfd7266390a94075719e87bf39c802dd96549c671c094eb9aa749ea1ae1"
+    },
+    {
+      "path": "sdk/ontology/objects/XrpcEndpoint.ts",
+      "sha256": "acc7b771df058c9318887893e70443fe1dc1f093a03645c165e3ee28fb6525c0"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-isbn
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.isbnaiueosverification.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/app-isbn")
+  (:iri-base "https://itonami.cloud/ns/isbn-aiueos-verification#")
+
+  (class :isbn-aiueos-verification/IsbnRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:isbn-aiueos-verification/DomainGovernedArtifact])
+    (:primary-key :isbn-aiueos-verification/entityId)
+    (:required [:isbn-aiueos-verification/entityId :isbn-aiueos-verification/isbnCode :isbn-aiueos-verification/isbnVersion :isbn-aiueos-verification/publicationDate :isbn-aiueos-verification/isActive])
+    (:invariant "Every ISBN record must be validated by exactly one active Kotoba rule before judgment is produced.")
+    (:meaning "governs"))
+
+  (class :isbn-aiueos-verification/AiueosJudgment
+    (:extends [:kotoba/Resource])
+    (:implements [:isbn-aiueos-verification/DomainGovernedArtifact])
+    (:primary-key :isbn-aiueos-verification/entityId)
+    (:required [:isbn-aiueos-verification/entityId :isbn-aiueos-verification/judgmentResult :isbn-aiueos-verification/confidenceScore :isbn-aiueos-verification/judgmentTimestamp :isbn-aiueos-verification/isFinalized])
+    (:invariant "A judgment can only be finalized when its confidence score exceeds 0.95 and the WASM artifact checksum matches.")
+    (:meaning "guards"))
+
+  (class :isbn-aiueos-verification/WasmArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:isbn-aiueos-verification/DomainGovernedArtifact])
+    (:primary-key :isbn-aiueos-verification/entityId)
+    (:required [:isbn-aiueos-verification/entityId :isbn-aiueos-verification/artifactPath :isbn-aiueos-verification/buildVersion :isbn-aiueos-verification/checksum :isbn-aiueos-verification/compiledAt])
+    (:invariant "A judgment must not be published more than once to the same XRPC endpoint without explicit re-publication authorization.")
+    (:meaning "ensures"))
+
+  (class :isbn-aiueos-verification/XrpcEndpoint
+    (:extends [:kotoba/Resource])
+    (:implements [:isbn-aiueos-verification/DomainGovernedArtifact])
+    (:primary-key :isbn-aiueos-verification/entityId)
+    (:required [:isbn-aiueos-verification/entityId :isbn-aiueos-verification/endpointUrl :isbn-aiueos-verification/namespace :isbn-aiueos-verification/isActive :isbn-aiueos-verification/lastHealthCheck])
+    (:invariant "Every WASM artifact used in judgment must have a verifiable provenance chain linking back to source code.")
+    (:meaning "tracks"))
+
+  (class :isbn-aiueos-verification/KotobaRegistry
+    (:extends [:kotoba/Resource])
+    (:implements [:isbn-aiueos-verification/DomainGovernedArtifact])
+    (:primary-key :isbn-aiueos-verification/entityId)
+    (:required [:isbn-aiueos-verification/entityId :isbn-aiueos-verification/ruleName :isbn-aiueos-verification/ruleVersion :isbn-aiueos-verification/isActive :isbn-aiueos-verification/registeredAt])
+    (:invariant "An XRPC endpoint must have a health check within the last 60 seconds to receive publication traffic.")
+    (:meaning "monitors"))
+
+  (class :isbn-aiueos-verification/PublicationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:isbn-aiueos-verification/DomainGovernedArtifact])
+    (:primary-key :isbn-aiueos-verification/entityId)
+    (:required [:isbn-aiueos-verification/entityId :isbn-aiueos-verification/publicationUri :isbn-aiueos-verification/publishedAt :isbn-aiueos-verification/isVerified :isbn-aiueos-verification/retryCount])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record tracking the publication of an ISBN judgment to the XRPC network."))
+
+  (relation :isbn-aiueos-verification/isbnHasJudgment
+    (:from :isbn-aiueos-verification/IsbnRecord)
+    (:to :isbn-aiueos-verification/AiueosJudgment)
+    (:foreign-key :isbn-aiueos-verification/entityId))
+
+  (relation :isbn-aiueos-verification/judgmentUsesWasm
+    (:from :isbn-aiueos-verification/AiueosJudgment)
+    (:to :isbn-aiueos-verification/WasmArtifact)
+    (:foreign-key :isbn-aiueos-verification/entityId))
+
+  (relation :isbn-aiueos-verification/judgmentPublishedVia
+    (:from :isbn-aiueos-verification/AiueosJudgment)
+    (:to :isbn-aiueos-verification/PublicationRecord)
+    (:foreign-key :isbn-aiueos-verification/entityId))
+
+  (relation :isbn-aiueos-verification/publicationTargetsEndpoint
+    (:from :isbn-aiueos-verification/PublicationRecord)
+    (:to :isbn-aiueos-verification/XrpcEndpoint)
+    (:foreign-key :isbn-aiueos-verification/entityId))
+
+  (relation :isbn-aiueos-verification/kotobaGovernsJudgment
+    (:from :isbn-aiueos-verification/KotobaRegistry)
+    (:to :isbn-aiueos-verification/AiueosJudgment)
+    (:foreign-key :isbn-aiueos-verification/entityId))
+
+  (action :isbn-aiueos-verification/validate-isbn-code
+    (:target :isbn-aiueos-verification/IsbnRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger AIUEOS WASM validation for an ISBN record and create a linked judgment."))
+
+  (action :isbn-aiueos-verification/finalize-judgment
+    (:target :isbn-aiueos-verification/AiueosJudgment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a judgment as final and immutable, preventing further modification."))
+
+  (action :isbn-aiueos-verification/publish-judgment
+    (:target :isbn-aiueos-verification/PublicationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publish a finalized judgment to the XRPC network and create a publication record."))
+
+  (action :isbn-aiueos-verification/register-kotoba-rule
+    (:target :isbn-aiueos-verification/KotobaRegistry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new Kotoba S-form validation rule in the registry."))
+
+  (action :isbn-aiueos-verification/deactivate-xrpc-endpoint
+    (:target :isbn-aiueos-verification/XrpcEndpoint)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark an XRPC endpoint as inactive and halt publication routing to it."))
+
+)
