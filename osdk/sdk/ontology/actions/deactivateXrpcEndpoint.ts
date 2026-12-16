@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deactivateXrpcEndpoint {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    activatedAt: {
+      displayName: 'ActivatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,8 +35,8 @@ export namespace deactivateXrpcEndpoint {
       nullable: false;
       type: 'boolean';
     };
-    endpointUrl: {
-      displayName: 'EndpointUrl';
+    endpointNsid: {
+      displayName: 'EndpointNsid';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,23 +59,29 @@ export namespace deactivateXrpcEndpoint {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    lastHealthCheck: {
-      displayName: 'LastHealthCheck';
+    latencyMs: {
+      displayName: 'LatencyMs';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'double';
     };
-    namespace: {
-      displayName: 'Namespace';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    requestCount: {
+      displayName: 'RequestCount';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,14 +98,18 @@ export namespace deactivateXrpcEndpoint {
   };
 
   /**
-   * Mark an XRPC endpoint as inactive and halt publication routing to it.
+   * Deactivates an XRPC endpoint, blocking further requests and setting egressPermitted to false.
    */
   export interface Params {
+    readonly activatedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly endpointUrl: ActionParam.PrimitiveType<'string'>;
+    readonly endpointNsid: ActionParam.PrimitiveType<'string'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -95,11 +117,13 @@ export namespace deactivateXrpcEndpoint {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly latencyMs?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly lastHealthCheck?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly namespace: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly requestCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace deactivateXrpcEndpoint {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark an XRPC endpoint as inactive and halt publication routing to it.
+     * Deactivates an XRPC endpoint, blocking further requests and setting egressPermitted to false.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deactivateXrpcEndpoint.Params,
@@ -124,28 +148,31 @@ export namespace deactivateXrpcEndpoint {
 }
 
 /**
- * Mark an XRPC endpoint as inactive and halt publication routing to it.
+ * Deactivates an XRPC endpoint, blocking further requests and setting egressPermitted to false.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} activatedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} endpointUrl
+ * @param {ActionParam.PrimitiveType<"string">} endpointNsid
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastHealthCheck]
- * @param {ActionParam.PrimitiveType<"string">} namespace
+ * @param {ActionParam.PrimitiveType<"double">} [latencyMs]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} requestCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deactivateXrpcEndpoint extends ActionDefinition<deactivateXrpcEndpoint.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deactivateXrpcEndpoint';
-    description: 'Mark an XRPC endpoint as inactive and halt publication routing to it.';
+    description: 'Deactivates an XRPC endpoint, blocking further requests and setting egressPermitted to false.';
     displayName: 'Deactivate XRPC Endpoint';
     modifiedEntities: {
       XrpcEndpoint: {

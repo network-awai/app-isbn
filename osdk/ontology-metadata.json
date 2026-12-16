@@ -2,7 +2,7 @@
   "actionTypes": {
     "deactivate-xrpc-endpoint": {
       "apiName": "deactivate-xrpc-endpoint",
-      "description": "Mark an XRPC endpoint as inactive and halt publication routing to it.",
+      "description": "Deactivates an XRPC endpoint, blocking further requests and setting egressPermitted to false.",
       "displayName": "Deactivate XRPC Endpoint",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "activatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActivatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -29,12 +47,12 @@
           "required": true,
           "typeClasses": []
         },
-        "endpointUrl": {
+        "endpointNsid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EndpointUrl",
+          "displayName": "EndpointNsid",
           "required": true,
           "typeClasses": []
         },
@@ -109,30 +127,39 @@
             }
           }
         },
-        "isActive": {
+        "latencyMs": {
           "dataType": {
-            "type": "boolean"
+            "type": "double"
           },
           "description": "",
-          "displayName": "IsActive",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastHealthCheck": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastHealthCheck",
+          "displayName": "LatencyMs",
           "required": false,
           "typeClasses": []
         },
-        "namespace": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Namespace",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requestCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RequestCount",
           "required": true,
           "typeClasses": []
         },
@@ -160,7 +187,7 @@
     },
     "finalize-judgment": {
       "apiName": "finalize-judgment",
-      "description": "Mark a judgment as final and immutable, preventing further modification.",
+      "description": "Marks a judgment artifact as finalized, locking its digest and confidence score.",
       "displayName": "Finalize Judgment",
       "operations": [
         {
@@ -169,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "confidenceScore": {
           "dataType": {
             "type": "double"
@@ -232,6 +268,15 @@
             }
           }
         },
+        "finalizedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FinalizedAt",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -267,31 +312,31 @@
             }
           }
         },
-        "isFinalized": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsFinalized",
-          "required": false,
-          "typeClasses": []
-        },
-        "judgmentResult": {
+        "judgmentDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JudgmentResult",
+          "displayName": "JudgmentDigest",
           "required": true,
           "typeClasses": []
         },
-        "judgmentTimestamp": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "JudgmentTimestamp",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -318,15 +363,33 @@
     },
     "publish-judgment": {
       "apiName": "publish-judgment",
-      "description": "Publish a finalized judgment to the XRPC network and create a publication record.",
+      "description": "Publishes a finalized judgment to the XRPC endpoint for downstream consumption.",
       "displayName": "Publish Judgment",
       "operations": [
         {
-          "objectTypeApiName": "PublicationRecord",
+          "objectTypeApiName": "AiueosJudgment",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confidenceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ConfidenceScore",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -381,6 +444,15 @@
             }
           }
         },
+        "finalizedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FinalizedAt",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -416,39 +488,30 @@
             }
           }
         },
-        "isVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsVerified",
-          "required": true,
-          "typeClasses": []
-        },
-        "publicationUri": {
+        "judgmentDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PublicationUri",
+          "displayName": "JudgmentDigest",
           "required": true,
           "typeClasses": []
         },
-        "publishedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PublishedAt",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "retryCount": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RetryCount",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -476,7 +539,7 @@
     },
     "register-kotoba-rule": {
       "apiName": "register-kotoba-rule",
-      "description": "Register a new Kotoba S-form validation rule in the registry.",
+      "description": "Adds a new Kotoba S-form rule to the registry and increments the rule count.",
       "displayName": "Register Kotoba Rule",
       "operations": [
         {
@@ -485,6 +548,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -574,13 +646,13 @@
             }
           }
         },
-        "isActive": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsActive",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "registeredAt": {
@@ -589,24 +661,33 @@
           },
           "description": "",
           "displayName": "RegisteredAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "ruleName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RuleName",
           "required": true,
           "typeClasses": []
         },
-        "ruleVersion": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RuleVersion",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ruleCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RuleCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "ruleDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RuleDigest",
           "required": true,
           "typeClasses": []
         },
@@ -634,7 +715,7 @@
     },
     "validate-isbn-code": {
       "apiName": "validate-isbn-code",
-      "description": "Trigger AIUEOS WASM validation for an ISBN record and create a linked judgment.",
+      "description": "Runs checksum validation on an ISBN record and updates the checksumValid property.",
       "displayName": "Validate ISBN Code",
       "operations": [
         {
@@ -643,6 +724,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "checksumValid": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ChecksumValid",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -732,15 +831,6 @@
             }
           }
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
         "isbnCode": {
           "dataType": {
             "type": "string"
@@ -750,22 +840,31 @@
           "required": true,
           "typeClasses": []
         },
-        "isbnVersion": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsbnVersion",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "publicationDate": {
+        "registeredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "PublicationDate",
+          "displayName": "RegisteredAt",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -793,117 +892,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-isbn under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AiueosJudgment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -916,7 +1007,7 @@
           "cardinality": "ONE",
           "displayName": "isbnRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IsbnRecord.isbn-has-judgment.AiueosJudgment",
+          "linkTypeRid": "ri.IsbnRecord.isbn-record-has-judgment.AiueosJudgment",
           "objectTypeApiName": "IsbnRecord",
           "status": "ACTIVE"
         },
@@ -924,25 +1015,17 @@
           "apiName": "wasmArtifacts",
           "cardinality": "MANY",
           "displayName": "wasmArtifacts",
-          "linkTypeRid": "ri.AiueosJudgment.judgment-uses-wasm.WasmArtifact",
+          "linkTypeRid": "ri.AiueosJudgment.judgment-executed-by-wasm.WasmArtifact",
           "objectTypeApiName": "WasmArtifact",
           "status": "ACTIVE"
         },
         {
-          "apiName": "publications",
-          "cardinality": "MANY",
-          "displayName": "publications",
-          "linkTypeRid": "ri.AiueosJudgment.judgment-published-via.PublicationRecord",
-          "objectTypeApiName": "PublicationRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "kotobaRegistry",
+          "apiName": "xrpcEndpoint",
           "cardinality": "ONE",
-          "displayName": "kotobaRegistry",
+          "displayName": "xrpcEndpoint",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KotobaRegistry.kotoba-governs-judgment.AiueosJudgment",
-          "objectTypeApiName": "KotobaRegistry",
+          "linkTypeRid": "ri.XrpcEndpoint.xrpc-endpoint-serves-judgment.AiueosJudgment",
+          "objectTypeApiName": "XrpcEndpoint",
           "status": "ACTIVE"
         }
       ],
@@ -950,7 +1033,7 @@
         "aliases": [],
         "apiName": "AiueosJudgment",
         "datasources": [],
-        "description": "A judgment result produced by the WASM-based AIUEOS ISBN validation engine.",
+        "description": "A WASM-executed judgment artifact that validates or transforms an ISBN record through the aiueos pipeline.",
         "displayName": "AIUEOS Judgment",
         "icon": {
           "color": "#2D72D2",
@@ -960,6 +1043,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AiueosJudgment.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "confidenceScore": {
             "dataType": {
               "type": "double"
@@ -1020,6 +1115,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "finalizedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FinalizedAt",
+            "rid": "ri.AiueosJudgment.finalizedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1032,36 +1139,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFinalized": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsFinalized",
-            "rid": "ri.AiueosJudgment.isFinalized",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "judgmentResult": {
+          "judgmentDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JudgmentResult",
-            "rid": "ri.AiueosJudgment.judgmentResult",
+            "displayName": "JudgmentDigest",
+            "rid": "ri.AiueosJudgment.judgmentDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "judgmentTimestamp": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "JudgmentTimestamp",
-            "rid": "ri.AiueosJudgment.judgmentTimestamp",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AiueosJudgment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AiueosJudgment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1102,7 +1209,7 @@
     "IsbnRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1114,8 +1221,35 @@
           "apiName": "judgments",
           "cardinality": "MANY",
           "displayName": "judgments",
-          "linkTypeRid": "ri.IsbnRecord.isbn-has-judgment.AiueosJudgment",
+          "linkTypeRid": "ri.IsbnRecord.isbn-record-has-judgment.AiueosJudgment",
           "objectTypeApiName": "AiueosJudgment",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "publicationRecord",
+          "cardinality": "ONE",
+          "displayName": "publicationRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PublicationRecord.publication-record-has-isbn.IsbnRecord",
+          "objectTypeApiName": "PublicationRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.network-awai-app-isbn-to-repository-anchor.IsbnRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.network-awai-app-isbn-to-canonical-parent.IsbnRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1123,7 +1257,7 @@
         "aliases": [],
         "apiName": "IsbnRecord",
         "datasources": [],
-        "description": "A bibliographic identifier record containing the ISBN code and associated metadata for validation.",
+        "description": "A bibliographic ISBN entry subject to checksum validation and judgment dispatch.",
         "displayName": "ISBN Record",
         "icon": {
           "color": "#2D72D2",
@@ -1133,6 +1267,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IsbnRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "checksumValid": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ChecksumValid",
+            "rid": "ri.IsbnRecord.checksumValid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1193,18 +1351,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.IsbnRecord.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "isbnCode": {
             "dataType": {
               "type": "string"
@@ -1217,24 +1363,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isbnVersion": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "IsbnVersion",
-            "rid": "ri.IsbnRecord.isbnVersion",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IsbnRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationDate": {
+          "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "PublicationDate",
-            "rid": "ri.IsbnRecord.publicationDate",
+            "displayName": "RegisteredAt",
+            "rid": "ri.IsbnRecord.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IsbnRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1275,7 +1433,7 @@
     "KotobaRegistry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1284,11 +1442,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "governedJudgments",
-          "cardinality": "MANY",
-          "displayName": "governedJudgments",
-          "linkTypeRid": "ri.KotobaRegistry.kotoba-governs-judgment.AiueosJudgment",
-          "objectTypeApiName": "AiueosJudgment",
+          "apiName": "wasmArtifact",
+          "cardinality": "ONE",
+          "displayName": "wasmArtifact",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.WasmArtifact.wasm-artifact-governed-by-kotoba.KotobaRegistry",
+          "objectTypeApiName": "WasmArtifact",
           "status": "ACTIVE"
         }
       ],
@@ -1296,7 +1455,7 @@
         "aliases": [],
         "apiName": "KotobaRegistry",
         "datasources": [],
-        "description": "A Kotoba S-form registry entry mapping ISBN validation rules to judgment logic.",
+        "description": "A registry of Kotoba S-form rules and concepts governing ISBN judgment logic.",
         "displayName": "Kotoba Registry",
         "icon": {
           "color": "#2D72D2",
@@ -1306,6 +1465,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaRegistry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1366,12 +1537,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.KotobaRegistry.isActive",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaRegistry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1390,24 +1561,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ruleName": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RuleName",
-            "rid": "ri.KotobaRegistry.ruleName",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaRegistry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ruleVersion": {
+          "ruleCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RuleCount",
+            "rid": "ri.KotobaRegistry.ruleCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ruleDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RuleVersion",
-            "rid": "ri.KotobaRegistry.ruleVersion",
+            "displayName": "RuleDigest",
+            "rid": "ri.KotobaRegistry.ruleDigest",
             "status": {
               "type": "active"
             },
@@ -1448,7 +1631,7 @@
     "PublicationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1457,20 +1640,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "judgment",
-          "cardinality": "ONE",
-          "displayName": "judgment",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AiueosJudgment.judgment-published-via.PublicationRecord",
-          "objectTypeApiName": "AiueosJudgment",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "endpoints",
+          "apiName": "isbnRecords",
           "cardinality": "MANY",
-          "displayName": "endpoints",
-          "linkTypeRid": "ri.PublicationRecord.publication-targets-endpoint.XrpcEndpoint",
-          "objectTypeApiName": "XrpcEndpoint",
+          "displayName": "isbnRecords",
+          "linkTypeRid": "ri.PublicationRecord.publication-record-has-isbn.IsbnRecord",
+          "objectTypeApiName": "IsbnRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1478,7 +1652,7 @@
         "aliases": [],
         "apiName": "PublicationRecord",
         "datasources": [],
-        "description": "A record tracking the publication of an ISBN judgment to the XRPC network.",
+        "description": "A bibliographic publication record linked to ISBN entries and judgment outcomes.",
         "displayName": "Publication Record",
         "icon": {
           "color": "#2D72D2",
@@ -1488,12 +1662,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PublicationRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.PublicationRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "editionCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EditionCount",
+            "rid": "ri.PublicationRecord.editionCount",
             "status": {
               "type": "active"
             },
@@ -1548,24 +1746,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.PublicationRecord.isVerified",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PublicationRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationUri": {
+          "publicationDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublicationUri",
-            "rid": "ri.PublicationRecord.publicationUri",
+            "displayName": "PublicationDigest",
+            "rid": "ri.PublicationRecord.publicationDigest",
             "status": {
               "type": "active"
             },
@@ -1584,12 +1782,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "retryCount": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RetryCount",
-            "rid": "ri.PublicationRecord.retryCount",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PublicationRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "title": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Title",
+            "rid": "ri.PublicationRecord.title",
             "status": {
               "type": "active"
             },
@@ -1630,7 +1840,7 @@
     "WasmArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1643,8 +1853,16 @@
           "cardinality": "ONE",
           "displayName": "judgment",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AiueosJudgment.judgment-uses-wasm.WasmArtifact",
+          "linkTypeRid": "ri.AiueosJudgment.judgment-executed-by-wasm.WasmArtifact",
           "objectTypeApiName": "AiueosJudgment",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "kotobaRegistries",
+          "cardinality": "MANY",
+          "displayName": "kotobaRegistries",
+          "linkTypeRid": "ri.WasmArtifact.wasm-artifact-governed-by-kotoba.KotobaRegistry",
+          "objectTypeApiName": "KotobaRegistry",
           "status": "ACTIVE"
         }
       ],
@@ -1652,7 +1870,7 @@
         "aliases": [],
         "apiName": "WasmArtifact",
         "datasources": [],
-        "description": "A compiled WebAssembly module used for ISBN judgment computation with provenance tracking.",
+        "description": "A compiled WebAssembly module used for ISBN judgment execution, with provenance and publication metadata.",
         "displayName": "WASM Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1662,36 +1880,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "artifactPath": {
+          "artifactDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactPath",
-            "rid": "ri.WasmArtifact.artifactPath",
+            "displayName": "ArtifactDigest",
+            "rid": "ri.WasmArtifact.artifactDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "buildVersion": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BuildVersion",
-            "rid": "ri.WasmArtifact.buildVersion",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "checksum": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Checksum",
-            "rid": "ri.WasmArtifact.checksum",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WasmArtifact.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1770,6 +1976,54 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "moduleSizeBytes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ModuleSizeBytes",
+            "rid": "ri.WasmArtifact.moduleSizeBytes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WasmArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationDigest",
+            "rid": "ri.WasmArtifact.publicationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WasmArtifact.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1804,7 +2058,7 @@
     "XrpcEndpoint": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1813,12 +2067,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "publication",
-          "cardinality": "ONE",
-          "displayName": "publication",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PublicationRecord.publication-targets-endpoint.XrpcEndpoint",
-          "objectTypeApiName": "PublicationRecord",
+          "apiName": "judgments",
+          "cardinality": "MANY",
+          "displayName": "judgments",
+          "linkTypeRid": "ri.XrpcEndpoint.xrpc-endpoint-serves-judgment.AiueosJudgment",
+          "objectTypeApiName": "AiueosJudgment",
           "status": "ACTIVE"
         }
       ],
@@ -1826,7 +2079,7 @@
         "aliases": [],
         "apiName": "XrpcEndpoint",
         "datasources": [],
-        "description": "An XRPC adapter endpoint configuration for publishing ISBN data to AT Protocol networks.",
+        "description": "An XRPC endpoint definition used for AT Protocol communication with the ISBN judgment service.",
         "displayName": "XRPC Endpoint",
         "icon": {
           "color": "#2D72D2",
@@ -1836,6 +2089,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivatedAt",
+            "rid": "ri.XrpcEndpoint.activatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.XrpcEndpoint.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1860,12 +2137,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "endpointUrl": {
+          "endpointNsid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EndpointUrl",
-            "rid": "ri.XrpcEndpoint.endpointUrl",
+            "displayName": "EndpointNsid",
+            "rid": "ri.XrpcEndpoint.endpointNsid",
             "status": {
               "type": "active"
             },
@@ -1908,36 +2185,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "latencyMs": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "IsActive",
-            "rid": "ri.XrpcEndpoint.isActive",
+            "displayName": "LatencyMs",
+            "rid": "ri.XrpcEndpoint.latencyMs",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastHealthCheck": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastHealthCheck",
-            "rid": "ri.XrpcEndpoint.lastHealthCheck",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "namespace": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Namespace",
-            "rid": "ri.XrpcEndpoint.namespace",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.XrpcEndpoint.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.XrpcEndpoint.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requestCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RequestCount",
+            "rid": "ri.XrpcEndpoint.requestCount",
             "status": {
               "type": "active"
             },
@@ -1974,54 +2263,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "networkAwaiAppIsbnGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "networkAwaiAppIsbnGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.network-awai-app-isbn-to-repository-anchor.IsbnRecord",
+          "objectTypeApiName": "IsbnRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "networkAwaiAppIsbnDomainItems",
+          "cardinality": "MANY",
+          "displayName": "networkAwaiAppIsbnDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.network-awai-app-isbn-to-canonical-parent.IsbnRecord",
+          "objectTypeApiName": "IsbnRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppIsbn",
-    "description": "Ontology for ISBN code validation, AIUEOS judgment pipeline, and XRPC publication workflows in the network-awai product ecosystem.",
-    "displayName": "ISBN AIUEOS Verification Ontology",
+    "description": "Governed ontology for ISBN validation, WASM judgment execution, Kotoba rule registry, and XRPC endpoint lifecycle management within the network-awai product wave.",
+    "displayName": "AIUEOS ISBN Judgment Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-isbn-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -2,6 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AiueosJudgment } from './AiueosJudgment.js';
+import type { PublicationRecord } from './PublicationRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +20,40 @@ import type {
 
 export namespace IsbnRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'checksumValid'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
     | 'isbnCode'
-    | 'isbnVersion'
-    | 'publicationDate'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly judgments: AiueosJudgment.ObjectSet;
+    readonly publicationRecord: $SingleLinkAccessor<PublicationRecord>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ChecksumValid'
+     */
+    readonly checksumValid: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +87,27 @@ export namespace IsbnRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IsbnCode'
      */
     readonly isbnCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsbnVersion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isbnVersion: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationDate'
+     *   display name: 'RegisteredAt'
      */
-    readonly publicationDate: $PropType['timestamp'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +150,7 @@ export interface IsbnRecord extends $ObjectTypeDefinition {
     strictProps: IsbnRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IsbnRecord';
-    description: 'A bibliographic identifier record containing the ISBN code and associated metadata for validation.';
+    description: 'A bibliographic ISBN entry subject to checksum validation and judgment dispatch.';
     displayName: 'ISBN Record';
     icon: {
       type: 'blueprint';
@@ -139,18 +159,33 @@ export interface IsbnRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       judgments: $ObjectMetadata.Link<AiueosJudgment, true>;
+      publicationRecord: $ObjectMetadata.Link<PublicationRecord, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ChecksumValid'
+       */
+      checksumValid: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +219,27 @@ export interface IsbnRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IsbnCode'
        */
       isbnCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsbnVersion'
+       *   display name: 'OntologyVerificationState'
        */
-      isbnVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationDate'
+       *   display name: 'RegisteredAt'
        */
-      publicationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

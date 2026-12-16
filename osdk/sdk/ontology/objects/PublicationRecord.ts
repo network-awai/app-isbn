@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AiueosJudgment } from './AiueosJudgment.js';
-import type { XrpcEndpoint } from './XrpcEndpoint.js';
+import type { IsbnRecord } from './IsbnRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +17,44 @@ import type {
 
 export namespace PublicationRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'editionCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'publicationUri'
+    | 'ontologyVerificationState'
+    | 'publicationDigest'
     | 'publishedAt'
-    | 'retryCount'
+    | 'repositoryAnchorId'
+    | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly endpoints: XrpcEndpoint.ObjectSet;
-    readonly judgment: $SingleLinkAccessor<AiueosJudgment>;
+    readonly isbnRecords: IsbnRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EditionCount'
+     */
+    readonly editionCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -69,15 +82,15 @@ export namespace PublicationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationUri'
+     *   display name: 'PublicationDigest'
      */
-    readonly publicationUri: $PropType['string'] | undefined;
+    readonly publicationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +100,15 @@ export namespace PublicationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'RetryCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly retryCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Title'
+     */
+    readonly title: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +151,7 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
     strictProps: PublicationRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PublicationRecord';
-    description: 'A record tracking the publication of an ISBN judgment to the XRPC network.';
+    description: 'A bibliographic publication record linked to ISBN entries and judgment outcomes.';
     displayName: 'Publication Record';
     icon: {
       type: 'blueprint';
@@ -141,14 +160,13 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      endpoints: $ObjectMetadata.Link<XrpcEndpoint, true>;
-      judgment: $ObjectMetadata.Link<AiueosJudgment, false>;
+      isbnRecords: $ObjectMetadata.Link<IsbnRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +175,21 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EditionCount'
+       */
+      editionCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,15 +217,15 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationUri'
+       *   display name: 'PublicationDigest'
        */
-      publicationUri: $PropertyDef<'string', 'nullable', 'single'>;
+      publicationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +235,15 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RetryCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      retryCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Title'
+       */
+      title: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

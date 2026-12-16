@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace finalizeJudgment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     confidenceScore: {
       displayName: 'ConfidenceScore';
       multiplicity: false;
@@ -41,29 +47,35 @@ export namespace finalizeJudgment {
       nullable: false;
       type: 'string';
     };
+    finalizedAt: {
+      displayName: 'FinalizedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isFinalized: {
-      displayName: 'IsFinalized';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    judgmentResult: {
-      displayName: 'JudgmentResult';
+    judgmentDigest: {
+      displayName: 'JudgmentDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    judgmentTimestamp: {
-      displayName: 'JudgmentTimestamp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +92,11 @@ export namespace finalizeJudgment {
   };
 
   /**
-   * Mark a judgment as final and immutable, preventing further modification.
+   * Marks a judgment artifact as finalized, locking its digest and confidence score.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -93,13 +107,15 @@ export namespace finalizeJudgment {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly finalizedAt: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isFinalized?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly judgmentDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly judgmentResult: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly judgmentTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace finalizeJudgment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a judgment as final and immutable, preventing further modification.
+     * Marks a judgment artifact as finalized, locking its digest and confidence score.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: finalizeJudgment.Params,
@@ -124,28 +140,30 @@ export namespace finalizeJudgment {
 }
 
 /**
- * Mark a judgment as final and immutable, preventing further modification.
+ * Marks a judgment artifact as finalized, locking its digest and confidence score.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"double">} confidenceScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} finalizedAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isFinalized]
- * @param {ActionParam.PrimitiveType<"string">} judgmentResult
- * @param {ActionParam.PrimitiveType<"timestamp">} judgmentTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} judgmentDigest
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface finalizeJudgment extends ActionDefinition<finalizeJudgment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'finalizeJudgment';
-    description: 'Mark a judgment as final and immutable, preventing further modification.';
+    description: 'Marks a judgment artifact as finalized, locking its digest and confidence score.';
     displayName: 'Finalize Judgment';
     modifiedEntities: {
       AiueosJudgment: {

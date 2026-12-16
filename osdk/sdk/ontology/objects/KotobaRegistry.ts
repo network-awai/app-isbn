@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AiueosJudgment } from './AiueosJudgment.js';
+import type { WasmArtifact } from './WasmArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,31 @@ import type {
 
 export namespace KotobaRegistry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
+    | 'ontologyVerificationState'
     | 'registeredAt'
-    | 'ruleName'
-    | 'ruleVersion'
+    | 'repositoryAnchorId'
+    | 'ruleCount'
+    | 'ruleDigest'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedJudgments: AiueosJudgment.ObjectSet;
+    readonly wasmArtifact: $SingleLinkAccessor<WasmArtifact>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +75,9 @@ export namespace KotobaRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +87,21 @@ export namespace KotobaRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'RuleName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ruleName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleVersion'
+     *   display name: 'RuleCount'
      */
-    readonly ruleVersion: $PropType['string'] | undefined;
+    readonly ruleCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RuleDigest'
+     */
+    readonly ruleDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +144,7 @@ export interface KotobaRegistry extends $ObjectTypeDefinition {
     strictProps: KotobaRegistry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaRegistry';
-    description: 'A Kotoba S-form registry entry mapping ISBN validation rules to judgment logic.';
+    description: 'A registry of Kotoba S-form rules and concepts governing ISBN judgment logic.';
     displayName: 'Kotoba Registry';
     icon: {
       type: 'blueprint';
@@ -139,18 +153,24 @@ export interface KotobaRegistry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedJudgments: $ObjectMetadata.Link<AiueosJudgment, true>;
+      wasmArtifact: $ObjectMetadata.Link<WasmArtifact, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +204,9 @@ export interface KotobaRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +216,21 @@ export interface KotobaRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RuleName'
+       *   display name: 'RepositoryAnchorId'
        */
-      ruleName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleVersion'
+       *   display name: 'RuleCount'
        */
-      ruleVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      ruleCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RuleDigest'
+       */
+      ruleDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
