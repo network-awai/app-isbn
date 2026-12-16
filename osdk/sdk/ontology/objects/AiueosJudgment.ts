@@ -3,8 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { IsbnRecord } from './IsbnRecord.js';
 import type { WasmArtifact } from './WasmArtifact.js';
-import type { PublicationRecord } from './PublicationRecord.js';
-import type { KotobaRegistry } from './KotobaRegistry.js';
+import type { XrpcEndpoint } from './XrpcEndpoint.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,26 +19,33 @@ import type {
 
 export namespace AiueosJudgment {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'confidenceScore'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'finalizedAt'
     | 'governanceStatus'
-    | 'isFinalized'
-    | 'judgmentResult'
-    | 'judgmentTimestamp'
+    | 'judgmentDigest'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly isbnRecord: $SingleLinkAccessor<IsbnRecord>;
-    readonly kotobaRegistry: $SingleLinkAccessor<KotobaRegistry>;
-    readonly publications: PublicationRecord.ObjectSet;
     readonly wasmArtifacts: WasmArtifact.ObjectSet;
+    readonly xrpcEndpoint: $SingleLinkAccessor<XrpcEndpoint>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,27 +79,33 @@ export namespace AiueosJudgment {
     /**
      *   property status: active
      *
+     *   display name: 'FinalizedAt'
+     */
+    readonly finalizedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsFinalized'
+     *   display name: 'JudgmentDigest'
      */
-    readonly isFinalized: $PropType['boolean'] | undefined;
+    readonly judgmentDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JudgmentResult'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly judgmentResult: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JudgmentTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly judgmentTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -136,7 +148,7 @@ export interface AiueosJudgment extends $ObjectTypeDefinition {
     strictProps: AiueosJudgment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AiueosJudgment';
-    description: 'A judgment result produced by the WASM-based AIUEOS ISBN validation engine.';
+    description: 'A WASM-executed judgment artifact that validates or transforms an ISBN record through the aiueos pipeline.';
     displayName: 'AIUEOS Judgment';
     icon: {
       type: 'blueprint';
@@ -145,21 +157,26 @@ export interface AiueosJudgment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       isbnRecord: $ObjectMetadata.Link<IsbnRecord, false>;
-      kotobaRegistry: $ObjectMetadata.Link<KotobaRegistry, false>;
-      publications: $ObjectMetadata.Link<PublicationRecord, true>;
       wasmArtifacts: $ObjectMetadata.Link<WasmArtifact, true>;
+      xrpcEndpoint: $ObjectMetadata.Link<XrpcEndpoint, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,27 +210,33 @@ export interface AiueosJudgment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FinalizedAt'
+       */
+      finalizedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsFinalized'
+       *   display name: 'JudgmentDigest'
        */
-      isFinalized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      judgmentDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JudgmentResult'
+       *   display name: 'OntologyVerificationState'
        */
-      judgmentResult: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JudgmentTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      judgmentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

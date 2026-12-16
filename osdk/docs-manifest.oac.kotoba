@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for network-awai/app-isbn
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.networkawaiappisbn.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-isbn")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 8601)
+    (:md/sha256 "2a58834473022762fb469481f16e2b554758ee479fff964574f37bed2363a0ec"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/isbn-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 1979)
+    (:md/sha256 "c2caeee51dabf899cfc09c497f5df854f5163618ed4fe680d574a00f0c3cf122"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "kotoba/README.md")
+    (:md/role :readme)
+    (:md/bytes 2349)
+    (:md/sha256 "ae566a6c1f0da267fa57db1221520c0fc917a33358d7351202e1cc60705c5a96"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "xrpc-adapter/README.md")
+    (:md/role :readme)
+    (:md/bytes 50)
+    (:md/sha256 "09d2eeacab94098af6ab493830c23984d18d366d911cd145da8f3ca8b2643b42"))
+
+)

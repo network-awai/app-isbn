@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/app-isbn under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,20 +128,22 @@ export const objIsbnRecord = defineObject({
   apiName: "IsbnRecord",
   displayName: "ISBN Record",
   pluralDisplayName: "ISBN Records",
-  description: "A bibliographic identifier record containing the ISBN code and associated metadata for validation.",
+  description: "A bibliographic ISBN entry subject to checksum validation and judgment dispatch.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     isbnCode: str(),
-    isbnVersion: int(),
-    publicationDate: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    registeredAt: ts(),
+    checksumValid: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,20 +153,22 @@ export const objAiueosJudgment = defineObject({
   apiName: "AiueosJudgment",
   displayName: "AIUEOS Judgment",
   pluralDisplayName: "AIUEOS Judgments",
-  description: "A judgment result produced by the WASM-based AIUEOS ISBN validation engine.",
+  description: "A WASM-executed judgment artifact that validates or transforms an ISBN record through the aiueos pipeline.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    judgmentResult: str(),
+    judgmentDigest: str(),
+    finalizedAt: ts(),
     confidenceScore: dbl(),
-    judgmentTimestamp: ts(),
-    isFinalized: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,43 +178,23 @@ export const objWasmArtifact = defineObject({
   apiName: "WasmArtifact",
   displayName: "WASM Artifact",
   pluralDisplayName: "WASM Artifacts",
-  description: "A compiled WebAssembly module used for ISBN judgment computation with provenance tracking.",
+  description: "A compiled WebAssembly module used for ISBN judgment execution, with provenance and publication metadata.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    artifactPath: str(),
-    buildVersion: str(),
-    checksum: str(),
+    artifactDigest: str(),
+    publicationDigest: str(),
     compiledAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objXrpcEndpoint = defineObject({
-  apiName: "XrpcEndpoint",
-  displayName: "XRPC Endpoint",
-  pluralDisplayName: "XRPC Endpoints",
-  description: "An XRPC adapter endpoint configuration for publishing ISBN data to AT Protocol networks.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    endpointUrl: str(),
-    namespace: str(),
-    isActive: bool(),
-    lastHealthCheck: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    moduleSizeBytes: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -176,20 +204,48 @@ export const objKotobaRegistry = defineObject({
   apiName: "KotobaRegistry",
   displayName: "Kotoba Registry",
   pluralDisplayName: "Kotoba Registrys",
-  description: "A Kotoba S-form registry entry mapping ISBN validation rules to judgment logic.",
+  description: "A registry of Kotoba S-form rules and concepts governing ISBN judgment logic.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    ruleName: str(),
-    ruleVersion: str(),
-    isActive: bool(),
+    ruleDigest: str(),
     registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    ruleCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objXrpcEndpoint = defineObject({
+  apiName: "XrpcEndpoint",
+  displayName: "XRPC Endpoint",
+  pluralDisplayName: "XRPC Endpoints",
+  description: "An XRPC endpoint definition used for AT Protocol communication with the ISBN judgment service.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    endpointNsid: str(),
+    activatedAt: ts(),
+    requestCount: int(),
+    latencyMs: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -199,27 +255,30 @@ export const objPublicationRecord = defineObject({
   apiName: "PublicationRecord",
   displayName: "Publication Record",
   pluralDisplayName: "Publication Records",
-  description: "A record tracking the publication of an ISBN judgment to the XRPC network.",
+  description: "A bibliographic publication record linked to ISBN entries and judgment outcomes.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    publicationUri: str(),
+    title: str(),
+    publicationDigest: str(),
     publishedAt: ts(),
-    isVerified: bool(),
-    retryCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    editionCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkIsbnHasJudgment = defineLink({
-  apiName: "isbnHasJudgment",
+export const linkIsbnRecordHasJudgment = defineLink({
+  apiName: "isbnRecordHasJudgment",
   one: {
     object: objIsbnRecord,
     metadata: {
@@ -241,8 +300,8 @@ export const linkIsbnHasJudgment = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkJudgmentUsesWasm = defineLink({
-  apiName: "judgmentUsesWasm",
+export const linkJudgmentExecutedByWasm = defineLink({
+  apiName: "judgmentExecutedByWasm",
   one: {
     object: objAiueosJudgment,
     metadata: {
@@ -264,86 +323,132 @@ export const linkJudgmentUsesWasm = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkJudgmentPublishedVia = defineLink({
-  apiName: "judgmentPublishedVia",
+export const linkWasmArtifactGovernedByKotoba = defineLink({
+  apiName: "wasmArtifactGovernedByKotoba",
   one: {
-    object: objAiueosJudgment,
+    object: objWasmArtifact,
     metadata: {
-      apiName: "publications",
-      displayName: "publications",
-      pluralDisplayName: "publications",
+      apiName: "kotobaRegistries",
+      displayName: "kotobaRegistries",
+      pluralDisplayName: "kotobaRegistries",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objPublicationRecord,
-    metadata: {
-      apiName: "judgment",
-      displayName: "judgment",
-      pluralDisplayName: "judgment",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkPublicationTargetsEndpoint = defineLink({
-  apiName: "publicationTargetsEndpoint",
-  one: {
-    object: objPublicationRecord,
-    metadata: {
-      apiName: "endpoints",
-      displayName: "endpoints",
-      pluralDisplayName: "endpoints",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objXrpcEndpoint,
-    metadata: {
-      apiName: "publication",
-      displayName: "publication",
-      pluralDisplayName: "publication",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkKotobaGovernsJudgment = defineLink({
-  apiName: "kotobaGovernsJudgment",
-  one: {
     object: objKotobaRegistry,
     metadata: {
-      apiName: "governedJudgments",
-      displayName: "governedJudgments",
-      pluralDisplayName: "governedJudgments",
+      apiName: "wasmArtifact",
+      displayName: "wasmArtifact",
+      pluralDisplayName: "wasmArtifact",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkXrpcEndpointServesJudgment = defineLink({
+  apiName: "xrpcEndpointServesJudgment",
+  one: {
+    object: objXrpcEndpoint,
+    metadata: {
+      apiName: "judgments",
+      displayName: "judgments",
+      pluralDisplayName: "judgments",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objAiueosJudgment,
     metadata: {
-      apiName: "kotobaRegistry",
-      displayName: "kotobaRegistry",
-      pluralDisplayName: "kotobaRegistry",
+      apiName: "xrpcEndpoint",
+      displayName: "xrpcEndpoint",
+      pluralDisplayName: "xrpcEndpoint",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkPublicationRecordHasIsbn = defineLink({
+  apiName: "publicationRecordHasIsbn",
+  one: {
+    object: objPublicationRecord,
+    metadata: {
+      apiName: "isbnRecords",
+      displayName: "isbnRecords",
+      pluralDisplayName: "isbnRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIsbnRecord,
+    metadata: {
+      apiName: "publicationRecord",
+      displayName: "publicationRecord",
+      pluralDisplayName: "publicationRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "networkAwaiAppIsbnToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "networkAwaiAppIsbnGovernedRecords",
+      displayName: "networkAwaiAppIsbnGovernedRecords",
+      pluralDisplayName: "networkAwaiAppIsbnGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIsbnRecord,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "networkAwaiAppIsbnToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "networkAwaiAppIsbnDomainItems",
+      displayName: "networkAwaiAppIsbnDomainItems",
+      pluralDisplayName: "networkAwaiAppIsbnDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIsbnRecord,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionValidateIsbnCode = defineCreateObjectAction({
   objectType: objIsbnRecord,
   apiName: "validate-isbn-code",
   displayName: "Validate ISBN Code",
-  description: "Trigger AIUEOS WASM validation for an ISBN record and create a linked judgment.",
+  description: "Runs checksum validation on an ISBN record and updates the checksumValid property.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     isbnCode: reqStr(),
-    isbnVersion: reqInt(),
-    publicationDate: reqTs(),
+    registeredAt: reqTs(),
+    checksumValid: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -356,13 +461,13 @@ export const actionFinalizeJudgment = defineCreateObjectAction({
   objectType: objAiueosJudgment,
   apiName: "finalize-judgment",
   displayName: "Finalize Judgment",
-  description: "Mark a judgment as final and immutable, preventing further modification.",
+  description: "Marks a judgment artifact as finalized, locking its digest and confidence score.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    judgmentResult: reqStr(),
+    judgmentDigest: reqStr(),
+    finalizedAt: reqTs(),
     confidenceScore: reqDbl(),
-    judgmentTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -372,16 +477,16 @@ export const actionFinalizeJudgment = defineCreateObjectAction({
 });
 
 export const actionPublishJudgment = defineCreateObjectAction({
-  objectType: objPublicationRecord,
+  objectType: objAiueosJudgment,
   apiName: "publish-judgment",
   displayName: "Publish Judgment",
-  description: "Publish a finalized judgment to the XRPC network and create a publication record.",
+  description: "Publishes a finalized judgment to the XRPC endpoint for downstream consumption.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    publicationUri: reqStr(),
-    publishedAt: reqTs(),
-    isVerified: reqBool(),
+    judgmentDigest: reqStr(),
+    finalizedAt: reqTs(),
+    confidenceScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -394,13 +499,13 @@ export const actionRegisterKotobaRule = defineCreateObjectAction({
   objectType: objKotobaRegistry,
   apiName: "register-kotoba-rule",
   displayName: "Register Kotoba Rule",
-  description: "Register a new Kotoba S-form validation rule in the registry.",
+  description: "Adds a new Kotoba S-form rule to the registry and increments the rule count.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    ruleName: reqStr(),
-    ruleVersion: reqStr(),
-    isActive: reqBool(),
+    ruleDigest: reqStr(),
+    registeredAt: reqTs(),
+    ruleCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -413,13 +518,13 @@ export const actionDeactivateXrpcEndpoint = defineCreateObjectAction({
   objectType: objXrpcEndpoint,
   apiName: "deactivate-xrpc-endpoint",
   displayName: "Deactivate XRPC Endpoint",
-  description: "Mark an XRPC endpoint as inactive and halt publication routing to it.",
+  description: "Deactivates an XRPC endpoint, blocking further requests and setting egressPermitted to false.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    endpointUrl: reqStr(),
-    namespace: reqStr(),
-    isActive: reqBool(),
+    endpointNsid: reqStr(),
+    activatedAt: reqTs(),
+    requestCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

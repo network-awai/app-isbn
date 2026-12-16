@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/isbn-aiueos-verification-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/network-awai-app-isbn-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.network-awai-app-isbn-v1';
 /**

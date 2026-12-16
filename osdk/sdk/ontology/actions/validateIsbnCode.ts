@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateIsbnCode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    checksumValid: {
+      displayName: 'ChecksumValid';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,29 +53,29 @@ export namespace validateIsbnCode {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     isbnCode: {
       displayName: 'IsbnCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isbnVersion: {
-      displayName: 'IsbnVersion';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
-    publicationDate: {
-      displayName: 'PublicationDate';
+    registeredAt: {
+      displayName: 'RegisteredAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +92,13 @@ export namespace validateIsbnCode {
   };
 
   /**
-   * Trigger AIUEOS WASM validation for an ISBN record and create a linked judgment.
+   * Runs checksum validation on an ISBN record and updates the checksumValid property.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly checksumValid: ActionParam.PrimitiveType<'boolean'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +109,13 @@ export namespace validateIsbnCode {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly isbnCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly isbnVersion: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly publicationDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly registeredAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace validateIsbnCode {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Trigger AIUEOS WASM validation for an ISBN record and create a linked judgment.
+     * Runs checksum validation on an ISBN record and updates the checksumValid property.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateIsbnCode.Params,
@@ -124,28 +140,30 @@ export namespace validateIsbnCode {
 }
 
 /**
- * Trigger AIUEOS WASM validation for an ISBN record and create a linked judgment.
+ * Runs checksum validation on an ISBN record and updates the checksumValid property.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} checksumValid
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"string">} isbnCode
- * @param {ActionParam.PrimitiveType<"integer">} isbnVersion
- * @param {ActionParam.PrimitiveType<"timestamp">} publicationDate
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registeredAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface validateIsbnCode extends ActionDefinition<validateIsbnCode.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateIsbnCode';
-    description: 'Trigger AIUEOS WASM validation for an ISBN record and create a linked judgment.';
+    description: 'Runs checksum validation on an ISBN record and updates the checksumValid property.';
     displayName: 'Validate ISBN Code';
     modifiedEntities: {
       IsbnRecord: {

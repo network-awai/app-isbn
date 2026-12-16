@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishJudgment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    confidenceScore: {
+      displayName: 'ConfidenceScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,35 +47,35 @@ export namespace publishJudgment {
       nullable: false;
       type: 'string';
     };
+    finalizedAt: {
+      displayName: 'FinalizedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    publicationUri: {
-      displayName: 'PublicationUri';
+    judgmentDigest: {
+      displayName: 'JudgmentDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    publishedAt: {
-      displayName: 'PublishedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    retryCount: {
-      displayName: 'RetryCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +92,13 @@ export namespace publishJudgment {
   };
 
   /**
-   * Publish a finalized judgment to the XRPC network and create a publication record.
+   * Publishes a finalized judgment to the XRPC endpoint for downstream consumption.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -91,15 +107,15 @@ export namespace publishJudgment {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly finalizedAt: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly judgmentDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly publicationUri: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly retryCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace publishJudgment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publish a finalized judgment to the XRPC network and create a publication record.
+     * Publishes a finalized judgment to the XRPC endpoint for downstream consumption.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishJudgment.Params,
@@ -124,31 +140,33 @@ export namespace publishJudgment {
 }
 
 /**
- * Publish a finalized judgment to the XRPC network and create a publication record.
+ * Publishes a finalized judgment to the XRPC endpoint for downstream consumption.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} confidenceScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} finalizedAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isVerified
- * @param {ActionParam.PrimitiveType<"string">} publicationUri
- * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
- * @param {ActionParam.PrimitiveType<"integer">} [retryCount]
+ * @param {ActionParam.PrimitiveType<"string">} judgmentDigest
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishJudgment extends ActionDefinition<publishJudgment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishJudgment';
-    description: 'Publish a finalized judgment to the XRPC network and create a publication record.';
+    description: 'Publishes a finalized judgment to the XRPC endpoint for downstream consumption.';
     displayName: 'Publish Judgment';
     modifiedEntities: {
-      PublicationRecord: {
+      AiueosJudgment: {
         created: true;
         modified: false;
       };

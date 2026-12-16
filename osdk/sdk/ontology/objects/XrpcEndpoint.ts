@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PublicationRecord } from './PublicationRecord.js';
+import type { AiueosJudgment } from './AiueosJudgment.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,38 @@ import type {
 
 export namespace XrpcEndpoint {
   export type PropertyKeys =
+    | 'activatedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'endpointUrl'
+    | 'endpointNsid'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastHealthCheck'
-    | 'namespace'
+    | 'latencyMs'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'requestCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly publication: $SingleLinkAccessor<PublicationRecord>;
+    readonly judgments: AiueosJudgment.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActivatedAt'
+     */
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,9 +64,9 @@ export namespace XrpcEndpoint {
     /**
      *   property status: active
      *
-     *   display name: 'EndpointUrl'
+     *   display name: 'EndpointNsid'
      */
-    readonly endpointUrl: $PropType['string'] | undefined;
+    readonly endpointNsid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +88,27 @@ export namespace XrpcEndpoint {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'LatencyMs'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly latencyMs: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastHealthCheck'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastHealthCheck: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Namespace'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly namespace: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequestCount'
+     */
+    readonly requestCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface XrpcEndpoint extends $ObjectTypeDefinition {
     strictProps: XrpcEndpoint.StrictProps;
     requiredProps: 'entityId';
     apiName: 'XrpcEndpoint';
-    description: 'An XRPC adapter endpoint configuration for publishing ISBN data to AT Protocol networks.';
+    description: 'An XRPC endpoint definition used for AT Protocol communication with the ISBN judgment service.';
     displayName: 'XRPC Endpoint';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,30 @@ export interface XrpcEndpoint extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      publication: $ObjectMetadata.Link<PublicationRecord, false>;
+      judgments: $ObjectMetadata.Link<AiueosJudgment, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActivatedAt'
+       */
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,9 +199,9 @@ export interface XrpcEndpoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EndpointUrl'
+       *   display name: 'EndpointNsid'
        */
-      endpointUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      endpointNsid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +223,27 @@ export interface XrpcEndpoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'LatencyMs'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      latencyMs: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastHealthCheck'
+       *   display name: 'OntologyVerificationState'
        */
-      lastHealthCheck: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Namespace'
+       *   display name: 'RepositoryAnchorId'
        */
-      namespace: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequestCount'
+       */
+      requestCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
