@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * isbn kotoba — registry (slice 1, 4/4 canonical complete).
  *

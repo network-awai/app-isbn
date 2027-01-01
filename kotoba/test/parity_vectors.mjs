@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 // aiueos/isbn_judgment.cljk（判定コア）と正本 TS（kotoba/src/types.ts）の
 // 実行 parity。同じ既知ベクタで両者が同じ判定・同じ変換を返すことを
 // node で直接実行して照合する（guest 側は amu test で同じベクタを検証済み）。
